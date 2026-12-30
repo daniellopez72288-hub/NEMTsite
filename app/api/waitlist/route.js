@@ -35,6 +35,11 @@ export async function POST(request) {
         ? body.email.trim().toLowerCase()
         : "";
 
+    const phone =
+      typeof body.phone === "string"
+        ? body.phone.trim()
+        : "";
+
     const area = body.area;
     const interest = body.interest || "";
     const frequency = body.frequency || "";
@@ -45,6 +50,7 @@ export async function POST(request) {
 
     if (
       !validEmail ||
+      phone.length > 25 ||
       !AREAS.includes(area) ||
       !INTERESTS.includes(interest) ||
       !FREQUENCIES.includes(frequency) ||
@@ -76,6 +82,7 @@ export async function POST(request) {
       body: JSON.stringify({
         secret: scriptSecret,
         email,
+        phone,
         area,
         interest,
         frequency,
