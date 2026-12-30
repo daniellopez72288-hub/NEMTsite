@@ -56,11 +56,11 @@ export async function POST(request) {
       );
     }
 
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+    const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
+    const scriptSecret = process.env.GOOGLE_SCRIPT_SECRET;
 
-    if (!supabaseUrl || !supabaseKey) {
-      console.error("Supabase environment variables are missing.");
+    if (!scriptUrl || !scriptSecret) {
+      console.error("Google Sheets settings are missing.");
 
       return Response.json(
         { error: "The waitlist is not ready yet. Please try again later." },
@@ -68,37 +68,34 @@ export async function POST(request) {
       );
     }
 
-    const response = await fetch(
-      `${supabaseUrl}/rest/v1/waitlist?on_conflict=email`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          Prefer: "resolution=ignore-duplicates,return=minimal",
-        },
-        body: JSON.stringify({
-          email,
-          area,
-          interest: interest || null,
-          frequency: frequency || null,
-        }),
-      }
-    );
+    const response = await fetch(scriptUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        secret: scriptSecret,
+        email,
+        area,
+        interest,
+        frequency,
+      }),
+      cache: "no-store",
+    });
 
     if (!response.ok) {
-      console.error("Unable to save waitlist signup:", response.status);
+      throw new Error("Google Sheets request failed.");
+    }
 
-      return Response.json(
-        { error: "We couldn't save your response. Please try again later." },
-        { status: 500 }
-      );
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error("Google Sheets did not save the response.");
     }
 
     return Response.json({ success: true });
   } catch (error) {
-    console.error("Waitlist request failed:", error);
+    console.error("Waitlist submission failed:", error.message);
 
     return Response.json(
       { error: "We couldn't save your response. Please try again later." },
