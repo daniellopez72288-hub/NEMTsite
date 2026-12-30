@@ -23,6 +23,7 @@ export default function Home() {
         },
         body: JSON.stringify({
           email: data.get("email"),
+          phone: data.get("phone"),
           area: data.get("area"),
           interest: data.get("interest"),
           frequency: data.get("frequency"),
@@ -66,10 +67,12 @@ export default function Home() {
         <section className="hero container">
           <div className="hero-content">
             <p className="eyebrow">A local service in planning</p>
+
             <h1>
               A little company.
               <span> A lot more independence.</span>
             </h1>
+
             <p className="hero-description">
               We’re exploring friendly visits, rides to appointments, and help
               with everyday errands for older adults in Bergen and Morris
@@ -80,6 +83,7 @@ export default function Home() {
               <a className="button" href="#waitlist">
                 Join the waitlist
               </a>
+
               <a className="text-link" href="#services">
                 Explore our ideas
               </a>
@@ -94,17 +98,21 @@ export default function Home() {
             <span className="heart" aria-hidden="true">
               ♥
             </span>
+
             <h2>Everyday help, with a personal touch.</h2>
+
             <p>
-              A familiar face for appointments, errands, outings, or a friendly
-              visit at home.
+              A familiar face for appointments, errands, outings, or a
+              friendly visit at home.
             </p>
           </div>
         </section>
 
         <section className="services container" id="services">
           <p className="eyebrow">What we’re exploring</p>
+
           <h2>Help with the everyday.</h2>
+
           <p className="section-description">
             We’re learning what would be most helpful to local families.
           </p>
@@ -170,14 +178,17 @@ export default function Home() {
           <div className="container waitlist-grid">
             <div>
               <p className="eyebrow">Help shape Amivio</p>
+
               <h2>Would this make life a little easier?</h2>
+
               <p>
                 Whether you’re looking for yourself or a loved one, join our
                 interest list to hear about a possible launch.
               </p>
+
               <p>
-                We only ask for your email and general area. The other
-                questions are optional.
+                We ask for your email and general area. A phone number and the
+                other questions are optional.
               </p>
             </div>
 
@@ -194,6 +205,16 @@ export default function Home() {
                 required
                 maxLength={254}
                 placeholder="you@example.com"
+              />
+
+              <label htmlFor="phone">Phone number (optional)</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                maxLength={25}
+                placeholder="(201) 555-0123"
               />
 
               <label htmlFor="area">Your area</label>
